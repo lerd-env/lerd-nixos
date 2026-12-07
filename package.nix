@@ -1,10 +1,10 @@
 { lib, buildGoModule, buildNpmPackage, fetchFromGitHub, fetchurl }:
 
 let
-  version = "1.39.3";
+  version = "2.0.0";
   src = fetchFromGitHub {
     owner = "lerd-env"; repo = "lerd"; rev = "v${version}";
-    hash = "sha256-LfXRaB1eACekpkTYD8RvpfgZt+B0fzHf37V1/OgOQ4c=";
+    hash = "sha256-o5pHWRULTPVv7utpefyoss5iqe4W6oeqR6I5U2FDa0c=";
   };
 
   # The UI's `paraglide-js compile` step (run as part of `npm run build`) loads
@@ -24,7 +24,7 @@ let
   ui = buildNpmPackage {
     pname = "lerd-ui"; inherit version src;
     sourceRoot = "${src.name}/internal/ui/web";
-    npmDepsHash = "sha256-em4eucUq4YKefBuNOtP2Eki5G7VR9G0YFcRZP/cxjjM=";
+    npmDepsHash = "sha256-OP1CitUqXrlNWdSVJg22uXW151EFxtFwO3HUk8aBWYE=";
     postPatch = ''
       cp ${messageFormatPlugin} plugin-message-format.js
       substituteInPlace project.inlang/settings.json \
@@ -39,7 +39,7 @@ let
 in
 buildGoModule {
   pname = "lerd"; inherit version src;
-  vendorHash = "sha256-fZnJDZKpXgHcxwhaYAGQdDK/Fh+FWayzshyhn+ENis0=";
+  vendorHash = "sha256-hjqlPdrZfiD7doOS6OiwyOZhZd02ABKBZR4+SLPfxnc=";
   subPackages = [ "cmd/lerd" ];
   tags = [ "nogui" ];
   env.CGO_ENABLED = 0;
