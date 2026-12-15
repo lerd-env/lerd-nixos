@@ -1,10 +1,10 @@
 { lib, buildGoModule, buildNpmPackage, fetchFromGitHub, fetchurl }:
 
 let
-  version = "2.0.0";
+  version = "2.0.1";
   src = fetchFromGitHub {
     owner = "lerd-env"; repo = "lerd"; rev = "v${version}";
-    hash = "sha256-o5pHWRULTPVv7utpefyoss5iqe4W6oeqR6I5U2FDa0c=";
+    hash = "sha256-nAv5+BZuQRMvBns9yldnmVFre7uQTJDHuvKy/S5AEmw=";
   };
 
   # The UI's `paraglide-js compile` step (run as part of `npm run build`) loads
@@ -39,7 +39,7 @@ let
 in
 buildGoModule {
   pname = "lerd"; inherit version src;
-  vendorHash = "sha256-hjqlPdrZfiD7doOS6OiwyOZhZd02ABKBZR4+SLPfxnc=";
+  vendorHash = "sha256-79to6ez/roZGlJpnTflNoiiO7CiQH5JuefeesyyB7G4=";
   subPackages = [ "cmd/lerd" ];
   tags = [ "nogui" ];
   env.CGO_ENABLED = 0;
