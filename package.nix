@@ -1,10 +1,10 @@
 { lib, buildGoModule, buildNpmPackage, fetchFromGitHub, fetchurl }:
 
 let
-  version = "2.0.2";
+  version = "2.0.3";
   src = fetchFromGitHub {
     owner = "lerd-env"; repo = "lerd"; rev = "v${version}";
-    hash = "sha256-s/IYiIutFR+JxmtTXBIsS0SlSYCMUVzkxLijHXOJzgc=";
+    hash = "sha256-m2z87brBahkh1FXUw+SA2O6vj/GPlNpNibVxMXDDuWU=";
   };
 
   # The UI's `paraglide-js compile` step (run as part of `npm run build`) loads
